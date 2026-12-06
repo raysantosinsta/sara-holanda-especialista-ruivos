@@ -80,6 +80,76 @@ body {
   animation: caretBlink 0.85s steps(1, end) infinite;
 }
 
+@keyframes waveFlow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes waveFlowReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes waveSwell {
+  0%,
+  100% {
+    transform: scaleY(0.84);
+  }
+  50% {
+    transform: scaleY(1.14);
+  }
+}
+
+@keyframes waveSwellAlt {
+  0%,
+  100% {
+    transform: scaleY(1.12);
+  }
+  50% {
+    transform: scaleY(0.78);
+  }
+}
+
+.animate-wave-slow {
+  animation: waveFlow 8.5s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-slow-reverse {
+  animation: waveFlowReverse 9.5s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-veil {
+  animation: waveFlowReverse 12.5s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-shimmer {
+  animation: waveFlow 14s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-swell {
+  animation: waveSwell 5.2s ease-in-out infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.animate-wave-swell-alt {
+  animation: waveSwellAlt 6.4s ease-in-out infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -96,7 +166,13 @@ body {
   .animate-fade-up,
   .animate-fade-up-delay-1,
   .animate-fade-up-delay-2,
-  .animate-caret {
+  .animate-caret,
+  .animate-wave-slow,
+  .animate-wave-slow-reverse,
+  .animate-wave-veil,
+  .animate-wave-shimmer,
+  .animate-wave-swell,
+  .animate-wave-swell-alt {
     animation: none;
   }
 }

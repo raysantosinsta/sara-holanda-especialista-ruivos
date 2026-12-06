@@ -11,52 +11,135 @@ interface HairWaveDividerProps {
   strandColor?: string;
   /** Cor do segundo fio mais sutil */
   accentStrandColor?: string;
-  /** Variação da curvatura para não repetir o mesmo desenho em sequência */
+  /** Variação da curvatura e altura para que cada dobra seja única */
   variant?: WaveVariant;
   className?: string;
 }
 
-const WAVE_PATHS: Record<
-  WaveVariant,
-  {
-    fillPath: string;
-    strandMain: string;
-    strandSecondary: string;
-  }
-> = {
+interface WaveKnot {
+  x: number;
+  y: number;
+  /** Inclinação da tangente (dy / dx) garantindo suavidade contínua */
+  slope: number;
+  inLen: number;
+  outLen: number;
+}
+
+interface WaveConfig {
+  heightClass: string;
+  reverse?: boolean;
+  mainKnots: WaveKnot[];
+  veilKnots: WaveKnot[];
+}
+
+const WAVE_CONFIGS: Record<WaveVariant, WaveConfig> = {
+  // Onda ampla assimétrica: 1 crista longa + 1 dobra curta alta + vale alongado
   sweeping: {
-    fillPath:
-      "M-20,64 C240,14 520,86 840,46 C1090,14 1280,28 1460,60 L1460,104 L-20,104 Z",
-    strandMain:
-      "M-20,56 C240,8 520,80 840,38 C1090,6 1280,22 1460,52",
-    strandSecondary:
-      "M-20,71 C250,23 530,92 850,52 C1100,20 1290,34 1460,66",
+    heightClass: "h-14 sm:h-20 lg:h-24",
+    mainKnots: [
+      { x: 0, y: 48, slope: -0.14, inLen: 110, outLen: 160 },
+      { x: 340, y: 24, slope: 0.08, inLen: 130, outLen: 110 },
+      { x: 640, y: 74, slope: 0.04, inLen: 120, outLen: 90 },
+      { x: 900, y: 30, slope: -0.06, inLen: 85, outLen: 170 },
+      { x: 1440, y: 48, slope: -0.14, inLen: 160, outLen: 110 },
+    ],
+    veilKnots: [
+      { x: 0, y: 56, slope: 0.1, inLen: 130, outLen: 140 },
+      { x: 460, y: 76, slope: -0.05, inLen: 150, outLen: 110 },
+      { x: 820, y: 22, slope: 0.06, inLen: 110, outLen: 160 },
+      { x: 1160, y: 66, slope: -0.08, inLen: 100, outLen: 120 },
+      { x: 1440, y: 56, slope: 0.1, inLen: 130, outLen: 140 },
+    ],
   },
+
+  // Mergulho curto seguido de onda extensa em ritmo reverso
   flowing: {
-    fillPath:
-      "M-20,40 C260,82 540,14 880,50 C1150,78 1320,38 1460,26 L1460,104 L-20,104 Z",
-    strandMain:
-      "M-20,32 C260,76 540,8 880,44 C1150,72 1320,32 1460,20",
-    strandSecondary:
-      "M-20,46 C260,88 540,22 880,57 C1150,84 1320,44 1460,33",
+    heightClass: "h-12 sm:h-16 lg:h-20",
+    reverse: true,
+    mainKnots: [
+      { x: 0, y: 42, slope: 0.15, inLen: 100, outLen: 110 },
+      { x: 260, y: 76, slope: -0.06, inLen: 95, outLen: 190 },
+      { x: 760, y: 26, slope: 0.04, inLen: 180, outLen: 130 },
+      { x: 1120, y: 68, slope: -0.1, inLen: 110, outLen: 110 },
+      { x: 1440, y: 42, slope: 0.15, inLen: 100, outLen: 110 },
+    ],
+    veilKnots: [
+      { x: 0, y: 52, slope: -0.12, inLen: 120, outLen: 150 },
+      { x: 420, y: 20, slope: 0.07, inLen: 140, outLen: 120 },
+      { x: 900, y: 74, slope: -0.05, inLen: 170, outLen: 130 },
+      { x: 1440, y: 52, slope: -0.12, inLen: 120, outLen: 150 },
+    ],
   },
+
+  // 4 cristas de tamanhos completamente distintos
   cascade: {
-    fillPath:
-      "M-20,54 C320,18 620,82 960,34 C1190,4 1340,44 1460,56 L1460,104 L-20,104 Z",
-    strandMain:
-      "M-20,47 C320,10 620,74 960,26 C1190,-2 1340,38 1460,50",
-    strandSecondary:
-      "M-20,61 C320,24 620,88 960,41 C1190,12 1340,51 1460,63",
+    heightClass: "h-16 sm:h-24 lg:h-28",
+    mainKnots: [
+      { x: 0, y: 54, slope: -0.16, inLen: 95, outLen: 95 },
+      { x: 230, y: 24, slope: 0.09, inLen: 80, outLen: 140 },
+      { x: 580, y: 78, slope: -0.04, inLen: 120, outLen: 100 },
+      { x: 860, y: 34, slope: 0.05, inLen: 90, outLen: 170 },
+      { x: 1190, y: 70, slope: -0.12, inLen: 100, outLen: 95 },
+      { x: 1440, y: 54, slope: -0.16, inLen: 95, outLen: 95 },
+    ],
+    veilKnots: [
+      { x: 0, y: 46, slope: 0.12, inLen: 130, outLen: 150 },
+      { x: 380, y: 76, slope: -0.08, inLen: 120, outLen: 110 },
+      { x: 740, y: 22, slope: 0.04, inLen: 120, outLen: 190 },
+      { x: 1160, y: 66, slope: -0.09, inLen: 130, outLen: 100 },
+      { x: 1440, y: 46, slope: 0.12, inLen: 130, outLen: 150 },
+    ],
   },
+
+  // Onda suave longa + ondulação curta delicada
   gentle: {
-    fillPath:
-      "M-20,46 C360,76 680,18 1040,48 C1240,65 1370,42 1460,36 L1460,104 L-20,104 Z",
-    strandMain:
-      "M-20,39 C360,69 680,11 1040,41 C1240,58 1370,35 1460,29",
-    strandSecondary:
-      "M-20,53 C360,82 680,25 1040,55 C1240,71 1370,49 1460,43",
+    heightClass: "h-11 sm:h-15 lg:h-18",
+    reverse: true,
+    mainKnots: [
+      { x: 0, y: 46, slope: 0.1, inLen: 150, outLen: 180 },
+      { x: 520, y: 72, slope: -0.06, inLen: 170, outLen: 110 },
+      { x: 880, y: 26, slope: 0.05, inLen: 110, outLen: 130 },
+      { x: 1180, y: 58, slope: -0.08, inLen: 95, outLen: 100 },
+      { x: 1440, y: 46, slope: 0.1, inLen: 150, outLen: 180 },
+    ],
+    veilKnots: [
+      { x: 0, y: 54, slope: -0.09, inLen: 140, outLen: 120 },
+      { x: 360, y: 26, slope: 0.06, inLen: 110, outLen: 180 },
+      { x: 920, y: 74, slope: -0.07, inLen: 160, outLen: 140 },
+      { x: 1440, y: 54, slope: -0.09, inLen: 140, outLen: 120 },
+    ],
   },
 };
+
+function buildSmoothDoubleCyclePath(
+  knots: WaveKnot[],
+  yOffset = 0,
+  closed = false
+): string {
+  const repeatedKnots: WaveKnot[] = [
+    ...knots.slice(0, -1),
+    ...knots.map((k) => ({ ...k, x: k.x + 1440 })),
+  ];
+
+  const first = repeatedKnots[0];
+  let d = `M${first.x},${(first.y + yOffset).toFixed(1)}`;
+
+  for (let i = 0; i < repeatedKnots.length - 1; i++) {
+    const a = repeatedKnots[i];
+    const b = repeatedKnots[i + 1];
+
+    const cp1x = (a.x + a.outLen).toFixed(1);
+    const cp1y = (a.y + yOffset + a.outLen * a.slope).toFixed(1);
+    const cp2x = (b.x - b.inLen).toFixed(1);
+    const cp2y = (b.y + yOffset - b.inLen * b.slope).toFixed(1);
+    const ex = b.x.toFixed(1);
+    const ey = (b.y + yOffset).toFixed(1);
+
+    d += ` C${cp1x},${cp1y} ${cp2x},${cp2y} ${ex},${ey}`;
+  }
+
+  return closed ? `${d} L2880,108 L0,108 Z` : d;
+}
 
 export function HairWaveDivider({
   fromColor = "transparent",
@@ -66,7 +149,15 @@ export function HairWaveDivider({
   variant = "sweeping",
   className = "",
 }: HairWaveDividerProps) {
-  const paths = WAVE_PATHS[variant];
+  const config = WAVE_CONFIGS[variant];
+  const veilFill = buildSmoothDoubleCyclePath(config.veilKnots, 0, true);
+  const mainFill = buildSmoothDoubleCyclePath(config.mainKnots, 0, true);
+  const strandMain = buildSmoothDoubleCyclePath(config.mainKnots, -6, false);
+  const strandSecondary = buildSmoothDoubleCyclePath(config.veilKnots, 4, false);
+
+  const mainSlideClass = config.reverse
+    ? "animate-wave-slow-reverse"
+    : "animate-wave-slow";
 
   return (
     <div
@@ -74,36 +165,55 @@ export function HairWaveDivider({
       style={{
         backgroundColor: fromColor === "transparent" ? undefined : fromColor,
       }}
-      className={`pointer-events-none relative -my-px w-full overflow-hidden leading-none select-none ${className}`}
+      className={`pointer-events-none relative -my-px w-full overflow-hidden leading-none select-none ${config.heightClass} ${className}`}
     >
-      <svg
-        viewBox="0 0 1440 96"
-        preserveAspectRatio="none"
-        className="block h-11 w-full sm:h-16 lg:h-20"
-      >
-        {/* Preenchimento orgânico da próxima dobra */}
-        <path d={paths.fillPath} fill={toColor} />
+      {/* Camada 1: Onda translúcida de fundo em ritmo e tamanho diferentes (respiração vertical) */}
+      <div className="animate-wave-swell-alt absolute inset-0">
+        <svg
+          viewBox="0 0 2880 96"
+          preserveAspectRatio="none"
+          className="animate-wave-veil absolute inset-y-0 left-0 h-full w-[200%] max-w-none"
+        >
+          <path d={veilFill} fill={toColor} fillOpacity="0.34" />
+        </svg>
+      </div>
 
-        {/* Fio principal acompanhando a curva da onda */}
-        <path
-          d={paths.strandMain}
-          fill="none"
-          stroke={strandColor}
-          strokeWidth="1.6"
-          strokeOpacity="0.52"
-          strokeLinecap="round"
-        />
+      {/* Camada 2: Borda principal dinâmica + fio Cobre acompanhando a curva */}
+      <div className="animate-wave-swell absolute inset-0">
+        <svg
+          viewBox="0 0 2880 96"
+          preserveAspectRatio="none"
+          className={`absolute inset-y-0 left-0 h-full w-[200%] max-w-none ${mainSlideClass}`}
+        >
+          <path d={mainFill} fill={toColor} />
+          <path
+            d={strandMain}
+            fill="none"
+            stroke={strandColor}
+            strokeWidth="1.9"
+            strokeOpacity="0.62"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
 
-        {/* Segundo fio delicado simulando brilho e movimento de mecha */}
-        <path
-          d={paths.strandSecondary}
-          fill="none"
-          stroke={accentStrandColor}
-          strokeWidth="1.15"
-          strokeOpacity="0.65"
-          strokeLinecap="round"
-        />
-      </svg>
+      {/* Camada 3: Fio secundário Rosé cruzando em trajetória própria */}
+      <div className="animate-wave-swell-alt absolute inset-0">
+        <svg
+          viewBox="0 0 2880 96"
+          preserveAspectRatio="none"
+          className="animate-wave-shimmer absolute inset-y-0 left-0 h-full w-[200%] max-w-none"
+        >
+          <path
+            d={strandSecondary}
+            fill="none"
+            stroke={accentStrandColor}
+            strokeWidth="1.3"
+            strokeOpacity="0.72"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
     </div>
   );
 }
