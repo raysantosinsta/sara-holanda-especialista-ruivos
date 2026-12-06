@@ -28,6 +28,7 @@ export interface FaqItem {
 export const SALON_CONFIG = {
   brandName: "Sara Holanda",
   brandSubtitle: "Especialista em Ruivos",
+  heroVideoUrl: "/videos/hero-ruivo.mp4",
   /** Substitua pelo número oficial com DDI + DDD (ex: 5511999999999) */
   whatsappNumber: "5500999999999",
   whatsappDisplay: "(00) 99999-9999",

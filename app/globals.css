@@ -65,13 +65,29 @@ body {
   animation: fadeUpSoft 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 }
 
+@keyframes caretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: caretBlink 0.85s steps(1, end) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-fade-up,
   .animate-fade-up-delay-1,
-  .animate-fade-up-delay-2 {
+  .animate-fade-up-delay-2,
+  .animate-caret {
     animation: none;
   }
 }
