@@ -3,7 +3,7 @@ import { CurtainReveal, StaggerItem } from "./ScrollReveal";
 
 export function MethodSection() {
   return (
-    <section className="border-y border-wine/10 bg-rose-soft/45 py-16 sm:py-22">
+    <section className="bg-[#F5EAE1] py-16 sm:py-22">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <CurtainReveal delayMs={0}>

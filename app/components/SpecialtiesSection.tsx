@@ -6,7 +6,7 @@ export function SpecialtiesSection() {
   return (
     <section
       id="especialidades"
-      className="border-t border-wine/10 bg-rose-soft/35 py-18 sm:py-24"
+      className="bg-[#F5EAE1] py-18 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">

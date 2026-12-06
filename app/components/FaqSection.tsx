@@ -10,7 +10,7 @@ export function FaqSection() {
   return (
     <section
       id="duvidas"
-      className="border-t border-wine/10 bg-rose-soft/35 py-18 sm:py-22"
+      className="bg-[#F5EAE1] py-18 sm:py-22"
     >
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <div className="text-center">

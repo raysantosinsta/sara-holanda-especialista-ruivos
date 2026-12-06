@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SALON_CONFIG, buildWhatsAppUrl } from "@/app/data/salon";
+import { HairWaveDivider } from "./HairWaveDivider";
 import { ArrowRightIcon, WhatsAppIcon } from "./Icons";
 
 type HeroPhase = "playing" | "typing-headline" | "typing-subtitle" | "done";
@@ -154,7 +155,7 @@ export function HeroSection() {
       {/* Copywriting sobreposto em efeito de digitação (fundo transparente) */}
       <div
         aria-hidden={isVideoPure}
-        className={`relative z-10 mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-20 transition-opacity duration-500 ${
+        className={`relative z-10 mx-auto w-full max-w-5xl px-5 pt-14 pb-22 sm:px-8 sm:pt-20 sm:pb-28 transition-opacity duration-500 ${
           showOverlayContent
             ? "opacity-100"
             : "pointer-events-none opacity-0"
@@ -256,6 +257,17 @@ export function HeroSection() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Onda orgânica de cabelo na borda inferior da Hero conectando à seção Método */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
+        <HairWaveDivider
+          fromColor="transparent"
+          toColor="#F5EAE1"
+          strandColor="#A94E36"
+          accentStrandColor="#E9C9B8"
+          variant="sweeping"
+        />
       </div>
     </section>
   );
