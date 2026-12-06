@@ -38,8 +38,9 @@ export const SALON_CONFIG = {
   specialistVideoUrl: "/videos/apresentacao-sara.mp4",
   whatsappNumber: "558592311943",
   whatsappDisplay: "+55 85 9231-1943",
-  instagramHandle: "@saraholanda.ruivos",
-  instagramUrl: "https://instagram.com/",
+  instagramHandle: "@saraholandaruivos",
+  instagramUrl:
+    "https://www.instagram.com/saraholandaruivos?fqnt=MWoxY2U2NmIxMTFnMA==",
   addressLine: "Rua Prof. Dias da Rocha, 751 — Meireles",
   cityState: "Fortaleza — CE",
   mapsUrl: "https://share.google/MD6U1Syti2hPJW0is",
