@@ -5,6 +5,7 @@ import {
   MapPinIcon,
   WhatsAppIcon,
 } from "./Icons";
+import { CurtainReveal, StaggerItem } from "./ScrollReveal";
 
 export function BookingFooter() {
   return (
@@ -20,43 +21,51 @@ export function BookingFooter() {
         />
 
         <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-rose">
-            Agendamento Personalizado
-          </p>
+          <CurtainReveal delayMs={0}>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-rose">
+              Agendamento Personalizado
+            </p>
+          </CurtainReveal>
 
-          <h2 className="mt-4 font-serif text-3xl leading-tight font-medium text-cream sm:text-5xl">
-            Pronta para se olhar no espelho e{" "}
-            <span className="italic text-rose">se apaixonar</span> pelo seu
-            ruivo?
-          </h2>
+          <CurtainReveal delayMs={90}>
+            <h2 className="mt-4 font-serif text-3xl leading-tight font-medium text-cream sm:text-5xl">
+              Pronta para se olhar no espelho e{" "}
+              <span className="italic text-rose">se apaixonar</span> pelo seu
+              ruivo?
+            </h2>
+          </CurtainReveal>
 
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-cream/80 sm:text-base">
-            Os horários de atendimento são limitados para garantir atenção
-            total a cada cabelo. Clique abaixo, envie uma foto atual dos seus
-            fios e vamos planejar o seu ruivo perfeito.
-          </p>
+          <CurtainReveal delayMs={180}>
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-cream/80 sm:text-base">
+              Os horários de atendimento são limitados para garantir atenção
+              total a cada cabelo. Clique abaixo, envie uma foto atual dos seus
+              fios e vamos planejar o seu ruivo perfeito.
+            </p>
+          </CurtainReveal>
 
-          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a
-              href={buildWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-copper px-8 py-4.5 text-sm font-semibold tracking-wide text-cream shadow-xl shadow-black/30 transition-all hover:-translate-y-0.5 hover:bg-copper-hover sm:w-auto"
-            >
-              <WhatsAppIcon className="h-5 w-5" />
-              Agendar avaliação pelo WhatsApp
-            </a>
+          <StaggerItem delayMs={240}>
+            <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-copper px-8 py-4.5 text-sm font-semibold tracking-wide text-cream shadow-xl shadow-black/30 transition-all hover:-translate-y-0.5 hover:bg-copper-hover sm:w-auto"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                Agendar avaliação pelo WhatsApp
+              </a>
 
-            <a
-              href={SALON_CONFIG.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-rose/30 px-7 py-4 text-sm font-medium text-rose transition-colors hover:border-rose hover:bg-rose/10 sm:w-auto"
-            >
-              <InstagramIcon className="h-4 w-4" />
-              {SALON_CONFIG.instagramHandle}
-            </a>
-          </div>
+              <a
+                href={SALON_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-rose/30 px-7 py-4 text-sm font-medium text-rose transition-colors hover:border-rose hover:bg-rose/10 sm:w-auto"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                {SALON_CONFIG.instagramHandle}
+              </a>
+            </div>
+          </StaggerItem>
         </div>
       </div>
 

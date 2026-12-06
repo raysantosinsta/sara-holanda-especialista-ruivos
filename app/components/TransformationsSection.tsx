@@ -16,6 +16,7 @@ import {
   VolumeOnIcon,
   WhatsAppIcon,
 } from "./Icons";
+import { CurtainReveal, StaggerItem } from "./ScrollReveal";
 
 interface VideoCardProps {
   item: TransformationItem;
@@ -249,17 +250,23 @@ export function TransformationsSection() {
         {/* Cabeçalho + Controles de Navegação */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-copper">
-              Transformações Reais em Movimento
-            </p>
-            <h2 className="mt-3 font-serif text-3xl leading-tight font-medium text-wine sm:text-4xl lg:text-[2.75rem]">
-              Ruivos reais pensados para{" "}
-              <span className="italic text-copper">cada mulher</span>.
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-wine/75 sm:text-base">
-              Veja em vídeo o brilho, a uniformidade da cor e o movimento
-              saudável dos fios após cada transformação.
-            </p>
+            <CurtainReveal delayMs={0}>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-copper">
+                Transformações Reais em Movimento
+              </p>
+            </CurtainReveal>
+            <CurtainReveal delayMs={90}>
+              <h2 className="mt-3 font-serif text-3xl leading-tight font-medium text-wine sm:text-4xl lg:text-[2.75rem]">
+                Ruivos reais pensados para{" "}
+                <span className="italic text-copper">cada mulher</span>.
+              </h2>
+            </CurtainReveal>
+            <CurtainReveal delayMs={180}>
+              <p className="mt-3 text-sm leading-relaxed text-wine/75 sm:text-base">
+                Veja em vídeo o brilho, a uniformidade da cor e o movimento
+                saudável dos fios após cada transformação.
+              </p>
+            </CurtainReveal>
           </div>
 
           <div className="flex items-center gap-3 self-start md:self-auto">
@@ -344,28 +351,30 @@ export function TransformationsSection() {
         </div>
 
         {/* Chamada intermediária de conversão */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-5 rounded-3xl border border-rose bg-rose-soft/60 px-6 py-7 text-center sm:flex-row sm:px-9 sm:text-left">
-          <div>
-            <p className="font-serif text-2xl font-medium text-wine">
-              Quer descobrir qual desses tons valoriza mais o seu rosto?
-            </p>
-            <p className="mt-1 text-sm text-wine/75">
-              Envie uma foto do seu cabelo atual pelo WhatsApp e receba uma
-              orientação inicial personalizada.
-            </p>
+        <StaggerItem delayMs={100}>
+          <div className="mt-12 flex flex-col items-center justify-between gap-5 rounded-3xl border border-rose bg-rose-soft/60 px-6 py-7 text-center sm:flex-row sm:px-9 sm:text-left">
+            <div>
+              <p className="font-serif text-2xl font-medium text-wine">
+                Quer descobrir qual desses tons valoriza mais o seu rosto?
+              </p>
+              <p className="mt-1 text-sm text-wine/75">
+                Envie uma foto do seu cabelo atual pelo WhatsApp e receba uma
+                orientação inicial personalizada.
+              </p>
+            </div>
+            <a
+              href={buildWhatsAppUrl(
+                "Olá, Sara! Vi os vídeos das transformações no site e quero descobrir qual tom de ruivo valoriza mais o meu rosto."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-wine px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-cream transition-colors hover:bg-copper"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              Falar com a Especialista
+            </a>
           </div>
-          <a
-            href={buildWhatsAppUrl(
-              "Olá, Sara! Vi os vídeos das transformações no site e quero descobrir qual tom de ruivo valoriza mais o meu rosto."
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-wine px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-cream transition-colors hover:bg-copper"
-          >
-            <WhatsAppIcon className="h-4 w-4" />
-            Falar com a Especialista
-          </a>
-        </div>
+        </StaggerItem>
       </div>
     </section>
   );

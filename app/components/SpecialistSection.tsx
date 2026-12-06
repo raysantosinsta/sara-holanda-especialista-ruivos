@@ -11,6 +11,11 @@ import {
   VolumeOnIcon,
   WhatsAppIcon,
 } from "./Icons";
+import {
+  CurtainReveal,
+  ProgressiveStory,
+  StaggerItem,
+} from "./ScrollReveal";
 
 const CREDENTIALS = [
   { label: "Especialização", value: "Colorimetria & Ruivos" },
@@ -170,14 +175,18 @@ export function SpecialistSection() {
     >
       {/* Cabeçalho editorial centralizado antes do vídeo full */}
       <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-rose">
-          Conheça quem cuida do seu cabelo
-        </p>
+        <CurtainReveal delayMs={0}>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-rose">
+            Conheça quem cuida do seu cabelo
+          </p>
+        </CurtainReveal>
 
-        <h2 className="mt-3 font-serif text-3xl leading-tight font-medium text-cream sm:text-4xl lg:text-[2.8rem]">
-          Prazer, <span className="italic text-rose">Sara Holanda</span>.
-          Especialista em revelar a sua melhor versão em ruivos.
-        </h2>
+        <CurtainReveal delayMs={100}>
+          <h2 className="mt-3 font-serif text-3xl leading-tight font-medium text-cream sm:text-4xl lg:text-[2.8rem]">
+            Prazer, <span className="italic text-rose">Sara Holanda</span>.
+            Especialista em revelar a sua melhor versão em ruivos.
+          </h2>
+        </CurtainReveal>
       </div>
 
       {/* Palco Full-Width da Seção para vídeo 9:16 sem cortes no rosto */}
@@ -346,59 +355,40 @@ export function SpecialistSection() {
         </div>
       </div>
 
-      {/* História, Credenciais e Chamada de Agendamento abaixo do vídeo */}
+      {/* História (Top 3: leitura progressiva + traço cobre), Credenciais e Chamada de Agendamento abaixo do vídeo */}
       <div className="mx-auto mt-14 max-w-4xl px-5 sm:px-8">
-        <div className="space-y-4 text-center text-sm leading-relaxed text-cream/85 sm:text-base">
-          <p>
-            Eu acredito que ficar ruiva não é apenas escolher um número na
-            tabela de tintas — é viver uma virada real de autoestima e
-            presença.
-          </p>
-          <p>
-            Ao longo da minha trajetória dedicada à colorimetria e ao universo
-            dos cabelos ruivos, percebi quantas mulheres chegavam até mim
-            frustradas: com medo de danificar os fios, cansadas de cores que
-            desbotavam rápido ou inseguras por nunca terem encontrado um tom que
-            realmente iluminasse seu rosto.
-          </p>
-          <p>
-            Por isso, construí um atendimento focado em{" "}
-            <strong className="font-semibold text-rose">
-              precisão técnica, escuta e saúde capilar
-            </strong>
-            . Cada cabelo passa por uma análise completa de histórico, textura e
-            visagismo antes de qualquer mistura ser preparada. Meu compromisso é
-            entregar um ruivo impecável hoje e fios saudáveis para você amar
-            todos os dias.
-          </p>
-        </div>
+        <ProgressiveStory />
 
         <div className="mt-10 grid gap-6 border-y border-rose/20 py-7 text-center sm:grid-cols-3">
-          {CREDENTIALS.map((cred) => (
-            <div key={cred.label}>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-rose/75">
-                {cred.label}
-              </p>
-              <p className="mt-1 font-serif text-xl text-cream">
-                {cred.value}
-              </p>
-            </div>
+          {CREDENTIALS.map((cred, idx) => (
+            <StaggerItem key={cred.label} delayMs={idx * 90}>
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-rose/75">
+                  {cred.label}
+                </p>
+                <p className="mt-1 font-serif text-xl text-cream">
+                  {cred.value}
+                </p>
+              </div>
+            </StaggerItem>
           ))}
         </div>
 
-        <div className="mt-10 text-center">
-          <a
-            href={buildWhatsAppUrl(
-              "Olá, Sara! Assisti à sua apresentação no site e quero agendar minha avaliação para cuidar do meu ruivo com você."
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-copper px-8 py-4 text-sm font-semibold tracking-wide text-cream shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 hover:bg-copper-hover"
-          >
-            <WhatsAppIcon className="h-5 w-5" />
-            Quero agendar minha avaliação com a Sara
-          </a>
-        </div>
+        <StaggerItem delayMs={120}>
+          <div className="mt-10 text-center">
+            <a
+              href={buildWhatsAppUrl(
+                "Olá, Sara! Assisti à sua apresentação no site e quero agendar minha avaliação para cuidar do meu ruivo com você."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-copper px-8 py-4 text-sm font-semibold tracking-wide text-cream shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 hover:bg-copper-hover"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Quero agendar minha avaliação com a Sara
+            </a>
+          </div>
+        </StaggerItem>
       </div>
     </section>
   );
