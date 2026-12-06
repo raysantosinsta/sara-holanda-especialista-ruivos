@@ -82,25 +82,11 @@ function TransformationVideoCard({
           />
         )}
 
-        {/* Scrim sutil apenas nas bordas para leitura dos controles */}
+        {/* Scrim sutil apenas na base para leitura dos controles */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-wine-deep/55 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-wine-deep/60 to-transparent"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-wine-deep/65 to-transparent"
-        />
-
-        {/* Selo superior de categoria */}
-        <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-full border border-rose/30 bg-wine-deep/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-cream backdrop-blur-md">
-            {item.category}
-          </span>
-          <span className="text-[11px] font-medium tracking-[0.16em] text-cream/85 drop-shadow">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        </div>
 
         {/* Controles discretos: Pausar/Reproduzir e Som */}
         {!hasError && (
@@ -140,32 +126,18 @@ function TransformationVideoCard({
         )}
       </div>
 
-      {/* Informações persuasivas abaixo do vídeo */}
-      <div className="flex flex-1 flex-col justify-between p-5">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-copper">
-            {item.beforeState}
-          </p>
-          <h3 className="mt-1.5 font-serif text-2xl font-medium leading-snug text-wine">
-            {item.toneName}
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-wine/75">
-            {item.story}
-          </p>
-        </div>
-
-        <div className="mt-4 border-t border-wine/10 pt-3.5">
-          <a
-            href={buildWhatsAppUrl(
-              `Olá, Sara! Vi o vídeo da transformação "${item.toneName}" no seu site e gostaria de saber se esse tom funciona para o meu cabelo.`
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-copper transition-colors hover:text-wine"
-          >
-            Quero um resultado assim →
-          </a>
-        </div>
+      {/* Apenas o link de conversão abaixo do vídeo */}
+      <div className="px-5 py-4">
+        <a
+          href={buildWhatsAppUrl(
+            `Olá, Sara! Vi a transformação #${index + 1} no seu site e quero um resultado assim.`
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-copper transition-colors hover:text-wine"
+        >
+          Quero um resultado assim →
+        </a>
       </div>
     </article>
   );
