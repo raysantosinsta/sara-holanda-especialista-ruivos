@@ -34,15 +34,15 @@ export const SALON_CONFIG = {
   brandName: "Sara Holanda",
   brandSubtitle: "Especialista em Ruivos",
   heroVideoUrl: "/videos/hero-ruivo.mp4",
-  /** Substitua pelo número oficial com DDI + DDD (ex: 5511999999999) */
-  whatsappNumber: "5500999999999",
-  whatsappDisplay: "(00) 99999-9999",
+  specialistVideoUrl: "/videos/apresentacao-sara.mp4",
+  whatsappNumber: "558592311943",
+  whatsappDisplay: "+55 85 9231-1943",
   instagramHandle: "@saraholanda.ruivos",
   instagramUrl: "https://instagram.com/",
-  addressLine: "Rua Exemplo, 240 — Bairro Nobre",
-  cityState: "Sua Cidade — UF",
-  mapsUrl: "https://maps.google.com/",
-  openingHours: "Terça a Sábado • 09h às 19h (atendimento com hora marcada)",
+  addressLine: "Rua Prof. Dias da Rocha, 751 — Meireles",
+  cityState: "Fortaleza — CE",
+  mapsUrl: "https://share.google/MD6U1Syti2hPJW0is",
+  openingHours: "Terça a sábado, das 8h30 às 19h",
   defaultWhatsappMessage:
     "Olá, Sara! Vim pelo seu site e quero agendar uma avaliação para fazer meu ruivo. Posso te contar como está meu cabelo hoje?",
 };
@@ -304,5 +304,39 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: "Como funciona a avaliação pelo WhatsApp?",
     answer:
       "É simples e acolhedora: você clica no botão do WhatsApp, envia fotos atuais do seu cabelo na luz natural e uma referência do ruivo que deseja. A partir disso, orientamos as possibilidades, tempo de atendimento e horários disponíveis.",
+  },
+];
+
+export interface SalonPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export const SALON_PHOTOS: SalonPhoto[] = [
+  {
+    id: "s1",
+    src: "/s1.jpeg",
+    alt: "Espaço do atelier Sara Holanda — ambiente acolhedor e elegante",
+    caption: "Atelier & Cuidado • Luz natural e acolhimento",
+  },
+  {
+    id: "s2",
+    src: "/s2.jpeg",
+    alt: "Detalhes do salão especialista em ruivos — conforto e estrutura",
+    caption: "Ambiente Acolhedor & Exclusivo",
+  },
+  {
+    id: "s3",
+    src: "/s3.jpeg",
+    alt: "Área de atendimento personalizado no salão Sara Holanda",
+    caption: "Conforto, luz natural e atenção exclusiva",
+  },
+  {
+    id: "s4",
+    src: "/s4.jpeg",
+    alt: "Interior sofisticado do salão preparado para receber clientes",
+    caption: "Um momento pensado para você",
   },
 ];

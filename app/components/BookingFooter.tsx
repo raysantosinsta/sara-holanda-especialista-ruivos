@@ -101,7 +101,15 @@ export function BookingFooter() {
               <p className="font-medium text-cream">Atendimento</p>
               <p className="text-cream/75">{SALON_CONFIG.openingHours}</p>
               <p className="mt-2 text-xs text-rose/85">
-                WhatsApp: {SALON_CONFIG.whatsappDisplay}
+                WhatsApp:{" "}
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 transition-colors hover:text-cream"
+                >
+                  {SALON_CONFIG.whatsappDisplay}
+                </a>
               </p>
             </div>
           </div>

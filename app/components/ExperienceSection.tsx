@@ -1,6 +1,13 @@
-import { TESTIMONIALS } from "@/app/data/salon";
-import { EditorialPlate } from "./EditorialPlate";
-import { SparkleIcon } from "./Icons";
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { SALON_PHOTOS, TESTIMONIALS } from "@/app/data/salon";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  SparkleIcon,
+} from "./Icons";
 
 const EXPERIENCE_STEPS = [
   {
@@ -19,6 +26,182 @@ const EXPERIENCE_STEPS = [
       "Você sai sabendo exatamente como lavar, hidratar e manter o brilho do seu ruivo radiante até o próximo retoque.",
   },
 ];
+
+function SalonPhotoCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  const total = SALON_PHOTOS.length;
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion || isPaused) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % total);
+    }, 5200);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused, total]);
+
+  function handlePrev() {
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  }
+
+  function handleNext() {
+    setActiveIndex((prev) => (prev + 1) % total);
+  }
+
+  function handleTouchStart(e: React.TouchEvent<HTMLDivElement>) {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  }
+
+  function handleTouchEnd(e: React.TouchEvent<HTMLDivElement>) {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const diff = touchStartX.current - endX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) handleNext();
+      else handlePrev();
+    }
+    touchStartX.current = null;
+  }
+
+  const currentPhoto = SALON_PHOTOS[activeIndex];
+
+  return (
+    <div
+      className="mx-auto w-full max-w-[440px]"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      {/* Moldura principal editorial */}
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        role="region"
+        aria-roledescription="carrossel"
+        aria-label="Fotos do espaço do salão"
+        className="relative aspect-[3/4] w-full overflow-hidden rounded-[2rem] border border-rose bg-rose-soft/40 shadow-2xl shadow-wine/10"
+      >
+        {SALON_PHOTOS.map((photo, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <div
+              key={photo.id}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 transition-all duration-700 ease-out ${
+                isActive
+                  ? "z-10 scale-100 opacity-100"
+                  : "pointer-events-none z-0 scale-[1.03] opacity-0"
+              }`}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 440px"
+                priority={idx === 0}
+                className="object-cover"
+              />
+            </div>
+          );
+        })}
+
+        {/* Moldura interna sutil */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-3 z-20 rounded-[1.5rem] border border-cream/30"
+        />
+
+        {/* Scrim leve apenas na base para leitura confortável */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-wine-deep/75 via-wine-deep/25 to-transparent"
+        />
+
+        {/* Selo superior leve */}
+        <div className="absolute top-5 left-5 right-5 z-30 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center rounded-full border border-cream/35 bg-cream/85 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-wine backdrop-blur-md">
+            O Espaço • Atelier &amp; Cuidado
+          </span>
+          <span className="rounded-full bg-wine-deep/65 px-2.5 py-1 text-[11px] font-medium tracking-[0.14em] text-cream backdrop-blur-md">
+            {String(activeIndex + 1).padStart(2, "0")} /{" "}
+            {String(total).padStart(2, "0")}
+          </span>
+        </div>
+
+        {/* Rodapé do card com legenda + controles de navegação */}
+        <div className="absolute inset-x-5 bottom-5 z-30 flex items-end justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-rose">
+              Ambiente Acolhedor &amp; Exclusivo
+            </p>
+            <p className="mt-0.5 truncate font-serif text-lg text-cream sm:text-xl">
+              {currentPhoto.caption}
+            </p>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Foto anterior do salão"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/35 bg-cream/90 text-wine shadow-md backdrop-blur-md transition-all hover:border-copper hover:bg-copper hover:text-cream"
+            >
+              <ChevronLeftIcon className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Próxima foto do salão"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/35 bg-cream/90 text-wine shadow-md backdrop-blur-md transition-all hover:border-copper hover:bg-copper hover:text-cream"
+            >
+              <ChevronRightIcon className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Miniaturas clicáveis abaixo da foto principal */}
+      <div
+        className="mt-4 grid grid-cols-4 gap-3"
+        role="tablist"
+        aria-label="Selecionar foto do salão"
+      >
+        {SALON_PHOTOS.map((photo, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <button
+              key={photo.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-label={`Ver foto ${idx + 1} do espaço`}
+              onClick={() => setActiveIndex(idx)}
+              className={`relative aspect-[3/4] overflow-hidden rounded-2xl border transition-all duration-300 ${
+                isActive
+                  ? "border-copper ring-2 ring-copper/45 ring-offset-2 ring-offset-cream"
+                  : "border-rose/70 opacity-65 hover:opacity-100"
+              }`}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="110px"
+                className="object-cover"
+              />
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function ExperienceSection() {
   return (
@@ -64,12 +247,7 @@ export function ExperienceSection() {
           </div>
 
           <div className="lg:col-span-6">
-            <EditorialPlate
-              variant="salon"
-              badge="O Espaço"
-              caption="Conforto, luz natural e atenção exclusiva"
-              className="aspect-[4/3] w-full rounded-[2rem] border border-rose shadow-xl shadow-wine/8"
-            />
+            <SalonPhotoCarousel />
           </div>
         </div>
 

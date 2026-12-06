@@ -34,11 +34,19 @@ function TransformationVideoCard({
   const [isPaused, setIsPaused] = useState(false);
   const [hasError, setHasError] = useState(false);
 
-  // Sincroniza estado mudo/com som diretamente no elemento DOM para garantir autoplay confiável
+  // Sincroniza estado mudo/com som diretamente no elemento DOM para garantir autoplay e desbloqueio de áudio confiáveis
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    video.muted = !isUnmuted;
+    const shouldMute = !isUnmuted;
+    video.muted = shouldMute;
+    video.defaultMuted = shouldMute;
+    if (shouldMute) {
+      video.setAttribute("muted", "");
+    } else {
+      video.removeAttribute("muted");
+      video.volume = 1;
+    }
   }, [isUnmuted]);
 
   function handleTogglePlay() {
@@ -73,7 +81,7 @@ function TransformationVideoCard({
             ref={videoRef}
             src={item.videoUrl}
             autoPlay
-            muted
+            muted={!isUnmuted}
             loop
             playsInline
             preload="metadata"
@@ -90,7 +98,7 @@ function TransformationVideoCard({
 
         {/* Controles discretos: Pausar/Reproduzir e Som */}
         {!hasError && (
-          <div className="absolute right-3.5 bottom-3.5 flex items-center gap-2">
+          <div className="absolute right-3.5 bottom-3.5 z-20 flex items-center gap-2">
             <button
               type="button"
               onClick={handleTogglePlay}
@@ -107,7 +115,17 @@ function TransformationVideoCard({
 
             <button
               type="button"
-              onClick={() => onToggleMute(item.id)}
+              onClick={() => {
+                const video = videoRef.current;
+                if (video && !isUnmuted) {
+                  video.defaultMuted = false;
+                  video.muted = false;
+                  video.removeAttribute("muted");
+                  video.volume = 1;
+                  video.play().catch(() => {});
+                }
+                onToggleMute(item.id);
+              }}
               aria-label={isUnmuted ? "Silenciar vídeo" : "Ativar som do vídeo"}
               title={isUnmuted ? "Silenciar" : "Ativar som"}
               className={`flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-colors ${
