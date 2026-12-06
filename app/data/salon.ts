@@ -1,12 +1,17 @@
 export interface TransformationItem {
   id: string;
-  category: "Acobreado" | "Strawberry Blonde" | "Ruivo Natural" | "Ruivo Intenso" | "Correção de Cor";
+  category:
+    | "Acobreado"
+    | "Strawberry Blonde"
+    | "Ruivo Natural"
+    | "Ruivo Intenso"
+    | "Correção de Cor";
   toneName: string;
   beforeState: string;
   story: string;
   highlight: string;
-  image: string;
-  alt: string;
+  videoUrl: string;
+  fallbackVariant: "acobreado" | "strawberry" | "intenso" | "natural";
 }
 
 export interface SpecialtyItem {
@@ -72,48 +77,114 @@ export const METHOD_PILLARS = [
 
 export const TRANSFORMATIONS: TransformationItem[] = [
   {
-    id: "acobreado-luminoso",
+    id: "transformacao-1",
     category: "Acobreado",
     toneName: "Ruivo Acobreado Luminoso",
     beforeState: "Antes: Castanho escuro com opacidade",
     story:
       "Após diagnóstico e preparação profunda dos fios, alcançamos um cobre quente que acendeu o rosto e trouxe brilho espelhado sem perder a maciez.",
     highlight: "Visagismo + Proteção de Fibra",
-    image: "/images/transformacao-acobreado.png",
-    alt: "Cabelo ruivo acobreado luminoso com ondas soltas e brilho espelhado",
+    videoUrl: "/videos/transformacao-1.mp4",
+    fallbackVariant: "acobreado",
   },
   {
-    id: "strawberry-blonde",
+    id: "transformacao-2",
     category: "Strawberry Blonde",
     toneName: "Strawberry Blonde Solar",
     beforeState: "Antes: Loiro oxidado e sem dimensão",
     story:
       "Para quem deseja a leveza do loiro com o charme dourado-rosado do ruivo. Delicado, iluminado e com transição natural na raiz.",
     highlight: "Fórmula Dourado-Cobre",
-    image: "/images/transformacao-strawberry.png",
-    alt: "Cabelo strawberry blonde com reflexos dourados e rosados sob luz natural",
+    videoUrl: "/videos/transformacao-2.mp4",
+    fallbackVariant: "strawberry",
   },
   {
-    id: "ruivo-intenso",
+    id: "transformacao-3",
     category: "Ruivo Intenso",
     toneName: "Ruivo Intenso & Marcante",
     beforeState: "Antes: Ruivo desbotado e manchado",
     story:
       "Profundidade, presença e intensidade na medida certa. Uniformizamos da raiz às pontas devolvendo cor rica, movimento e elegância.",
     highlight: "Correção & Saturação de Cor",
-    image: "/images/transformacao-intenso.png",
-    alt: "Cabelo ruivo intenso profundo com acabamento saudável e luminoso",
+    videoUrl: "/videos/transformacao-3.mp4",
+    fallbackVariant: "intenso",
   },
   {
-    id: "ruivo-natural",
+    id: "transformacao-4",
     category: "Ruivo Natural",
     toneName: "Acobreado Natural Elegante",
     beforeState: "Antes: Cabelo virgem buscando mudança sutil",
     story:
       "Um ruivo construído para parecer ter nascido com a cliente: fundo equilibrado, reflexos quentes suaves e manutenção descomplicada.",
     highlight: "Efeito Natural Sob Medida",
-    image: "/images/hero-ruivo.png",
-    alt: "Mulher com cabelo ruivo acobreado natural e pele iluminada",
+    videoUrl: "/videos/transformacao-4.mp4",
+    fallbackVariant: "natural",
+  },
+  {
+    id: "transformacao-5",
+    category: "Correção de Cor",
+    toneName: "Uniformização & Brilho Cobre",
+    beforeState: "Antes: Manchas entre raiz e comprimento",
+    story:
+      "Equilibramos o fundo de clareamento para eliminar faixas marcadas, devolvendo cor contínua, toque sedoso e reflexo vivo sob a luz natural.",
+    highlight: "Correção de Raiz às Pontas",
+    videoUrl: "/videos/transformacao-5.mp4",
+    fallbackVariant: "acobreado",
+  },
+  {
+    id: "transformacao-6",
+    category: "Acobreado",
+    toneName: "Cobre Dourado Acetinado",
+    beforeState: "Antes: Fios ressecados e sem vida",
+    story:
+      "Combinação de pigmento acobreado quente com tratamento reconstrutor simultâneo, garantindo movimento leve e brilho de espelho.",
+    highlight: "Cor + Tratamento Lipídico",
+    videoUrl: "/videos/transformacao-6.mp4",
+    fallbackVariant: "acobreado",
+  },
+  {
+    id: "transformacao-7",
+    category: "Ruivo Natural",
+    toneName: "Ruivo Canela Sofisticado",
+    beforeState: "Antes: Castanho médio buscando iluminação",
+    story:
+      "Nuance quente e elegante para peles neutras e quentes, com reflexos sutis que valorizam o olhar sem exigir retoques agressivos.",
+    highlight: "Harmonia de Subtom",
+    videoUrl: "/videos/transformacao-7.mp4",
+    fallbackVariant: "natural",
+  },
+  {
+    id: "transformacao-8",
+    category: "Strawberry Blonde",
+    toneName: "Acobreado Claro Rosado",
+    beforeState: "Antes: Mechas antigas sem definição",
+    story:
+      "Suavizamos a transição das mechas com uma mistura solar rosé-cobre que trouxe delicadeza, luminosidade facial e pontas seladas.",
+    highlight: "Transição Suave de Mechas",
+    videoUrl: "/videos/transformacao-8.mp4",
+    fallbackVariant: "strawberry",
+  },
+  {
+    id: "transformacao-9",
+    category: "Ruivo Intenso",
+    toneName: "Cobre Profundo Editorial",
+    beforeState: "Antes: Cor apagada após lavagens",
+    story:
+      "Fórmula de alta fixação para quem ama ruivos marcantes com durabilidade superior, cutículas alinhadas e contraste luxuoso.",
+    highlight: "Alta Fixação de Pigmento",
+    videoUrl: "/videos/transformacao-9.mp4",
+    fallbackVariant: "intenso",
+  },
+  {
+    id: "transformacao-10",
+    category: "Correção de Cor",
+    toneName: "Transição Segura para o Ruivo",
+    beforeState: "Antes: Histórico de coloração escura",
+    story:
+      "Planejamento estratégico respeitando a resistência dos fios até alcançar um ruivo acobreado vibrante, saudável e cheio de balanço.",
+    highlight: "Segurança Capilar Total",
+    videoUrl: "/videos/transformacao-10.mp4",
+    fallbackVariant: "acobreado",
   },
 ];
 
