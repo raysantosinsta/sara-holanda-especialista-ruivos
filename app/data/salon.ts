@@ -11,6 +11,7 @@ export interface TransformationItem {
   story: string;
   highlight: string;
   videoUrl: string;
+  coverUrl: string;
   fallbackVariant: "acobreado" | "strawberry" | "intenso" | "natural";
 }
 
@@ -85,6 +86,7 @@ export const TRANSFORMATIONS: TransformationItem[] = [
       "Após diagnóstico e preparação profunda dos fios, alcançamos um cobre quente que acendeu o rosto e trouxe brilho espelhado sem perder a maciez.",
     highlight: "Visagismo + Proteção de Fibra",
     videoUrl: "/videos/transformacao-1.mp4",
+    coverUrl: "/images/transformacoes/capa-1.jpg",
     fallbackVariant: "acobreado",
   },
   {
@@ -96,6 +98,7 @@ export const TRANSFORMATIONS: TransformationItem[] = [
       "Para quem deseja a leveza do loiro com o charme dourado-rosado do ruivo. Delicado, iluminado e com transição natural na raiz.",
     highlight: "Fórmula Dourado-Cobre",
     videoUrl: "/videos/transformacao-2.mp4",
+    coverUrl: "/images/transformacoes/capa-2.jpg",
     fallbackVariant: "strawberry",
   },
   {
@@ -107,6 +110,7 @@ export const TRANSFORMATIONS: TransformationItem[] = [
       "Profundidade, presença e intensidade na medida certa. Uniformizamos da raiz às pontas devolvendo cor rica, movimento e elegância.",
     highlight: "Correção & Saturação de Cor",
     videoUrl: "/videos/transformacao-3.mp4",
+    coverUrl: "/images/transformacoes/capa-3.jpg",
     fallbackVariant: "intenso",
   },
   {
@@ -118,6 +122,7 @@ export const TRANSFORMATIONS: TransformationItem[] = [
       "Um ruivo construído para parecer ter nascido com a cliente: fundo equilibrado, reflexos quentes suaves e manutenção descomplicada.",
     highlight: "Efeito Natural Sob Medida",
     videoUrl: "/videos/transformacao-4.mp4",
+    coverUrl: "/images/transformacoes/capa-4.jpg",
     fallbackVariant: "natural",
   },
   {
@@ -129,6 +134,7 @@ export const TRANSFORMATIONS: TransformationItem[] = [
       "Equilibramos o fundo de clareamento para eliminar faixas marcadas, devolvendo cor contínua, toque sedoso e reflexo vivo sob a luz natural.",
     highlight: "Correção de Raiz às Pontas",
     videoUrl: "/videos/transformacao-5.mp4",
+    coverUrl: "/images/transformacoes/capa-5.jpg",
     fallbackVariant: "acobreado",
   },
   {
@@ -140,6 +146,7 @@ export const TRANSFORMATIONS: TransformationItem[] = [
       "Combinação de pigmento acobreado quente com tratamento reconstrutor simultâneo, garantindo movimento leve e brilho de espelho.",
     highlight: "Cor + Tratamento Lipídico",
     videoUrl: "/videos/transformacao-6.mp4",
+    coverUrl: "/images/transformacoes/capa-6.jpg",
     fallbackVariant: "acobreado",
   },
   {
@@ -151,6 +158,7 @@ export const TRANSFORMATIONS: TransformationItem[] = [
       "Nuance quente e elegante para peles neutras e quentes, com reflexos sutis que valorizam o olhar sem exigir retoques agressivos.",
     highlight: "Harmonia de Subtom",
     videoUrl: "/videos/transformacao-7.mp4",
+    coverUrl: "/images/transformacoes/capa-7.jpg",
     fallbackVariant: "natural",
   },
   {
@@ -162,6 +170,7 @@ export const TRANSFORMATIONS: TransformationItem[] = [
       "Suavizamos a transição das mechas com uma mistura solar rosé-cobre que trouxe delicadeza, luminosidade facial e pontas seladas.",
     highlight: "Transição Suave de Mechas",
     videoUrl: "/videos/transformacao-8.mp4",
+    coverUrl: "/images/transformacoes/capa-8.jpg",
     fallbackVariant: "strawberry",
   },
   {
@@ -173,6 +182,7 @@ export const TRANSFORMATIONS: TransformationItem[] = [
       "Fórmula de alta fixação para quem ama ruivos marcantes com durabilidade superior, cutículas alinhadas e contraste luxuoso.",
     highlight: "Alta Fixação de Pigmento",
     videoUrl: "/videos/transformacao-9.mp4",
+    coverUrl: "/images/transformacoes/capa-9.jpg",
     fallbackVariant: "intenso",
   },
   {
@@ -184,6 +194,7 @@ export const TRANSFORMATIONS: TransformationItem[] = [
       "Planejamento estratégico respeitando a resistência dos fios até alcançar um ruivo acobreado vibrante, saudável e cheio de balanço.",
     highlight: "Segurança Capilar Total",
     videoUrl: "/videos/transformacao-10.mp4",
+    coverUrl: "/images/transformacoes/capa-10.jpg",
     fallbackVariant: "acobreado",
   },
 ];

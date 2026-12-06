@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   TRANSFORMATIONS,
@@ -21,34 +22,46 @@ import { CurtainReveal, StaggerItem } from "./ScrollReveal";
 interface VideoCardProps {
   item: TransformationItem;
   index: number;
-  isUnmuted: boolean;
-  onToggleMute: (id: string) => void;
+  isActive: boolean;
+  onStartPlay: (id: string) => void;
+  onStopPlay: () => void;
 }
 
 function TransformationVideoCard({
   item,
   index,
-  isUnmuted,
-  onToggleMute,
+  isActive,
+  onStartPlay,
+  onStopPlay,
 }: VideoCardProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const [hasError, setHasError] = useState(false);
 
-  // Sincroniza estado mudo/com som diretamente no elemento DOM para garantir autoplay e desbloqueio de áudio confiáveis
+  // Quando este card se torna ativo pelo clique, inicia o vídeo com som
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
-    const shouldMute = !isUnmuted;
-    video.muted = shouldMute;
-    video.defaultMuted = shouldMute;
-    if (shouldMute) {
-      video.setAttribute("muted", "");
-    } else {
-      video.removeAttribute("muted");
-      video.volume = 1;
-    }
-  }, [isUnmuted]);
+    if (!video || !isActive) return;
+
+    video.currentTime = 0;
+    video.defaultMuted = false;
+    video.muted = false;
+    video.removeAttribute("muted");
+    video.volume = 1;
+
+    video.play().catch(() => {
+      // Fallback caso o navegador exija mudo em algum ambiente restrito
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+  }, [isActive]);
+
+  function handleActivateCard() {
+    setIsPaused(false);
+    setIsMuted(false);
+    onStartPlay(item.id);
+  }
 
   function handleTogglePlay() {
     const video = videoRef.current;
@@ -63,12 +76,28 @@ function TransformationVideoCard({
     }
   }
 
+  function handleToggleMute() {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    video.defaultMuted = nextMuted;
+    if (nextMuted) {
+      video.setAttribute("muted", "");
+    } else {
+      video.removeAttribute("muted");
+      video.volume = 1;
+    }
+    setIsMuted(nextMuted);
+  }
+
   return (
     <article
       data-card-index={index}
       className="group flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-rose/85 bg-white/70 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-wine/10 sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
     >
-      {/* Área do vídeo vertical */}
+      {/* Área do vídeo vertical: exibe capa garantida até a visitante clicar */}
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-wine-deep">
         {hasError ? (
           <EditorialPlate
@@ -77,71 +106,90 @@ function TransformationVideoCard({
             caption={item.highlight}
             className="h-full w-full"
           />
+        ) : !isActive ? (
+          <button
+            type="button"
+            onClick={handleActivateCard}
+            aria-label={`Assistir transformação ${index + 1}`}
+            className="relative block h-full w-full cursor-pointer text-left"
+          >
+            <Image
+              src={item.coverUrl}
+              alt={item.toneName}
+              fill
+              sizes="(max-width: 640px) 84vw, (max-width: 1024px) 48vw, 32vw"
+              priority={index < 3}
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+
+            {/* Scrim suave para destacar o botão central */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-wine-deep/15 transition-colors duration-300 group-hover:bg-wine-deep/25"
+            />
+
+            {/* Botão Play central elegante */}
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-15 w-15 items-center justify-center rounded-full border border-cream/60 bg-cream/90 text-wine shadow-2xl backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-copper group-hover:bg-copper group-hover:text-cream">
+                <PlayIcon className="ml-0.5 h-6 w-6" />
+              </span>
+            </span>
+          </button>
         ) : (
-          <video
-            ref={videoRef}
-            src={item.videoUrl}
-            autoPlay
-            muted={!isUnmuted}
-            loop
-            playsInline
-            preload="metadata"
-            onError={() => setHasError(true)}
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-          />
-        )}
+          <>
+            <video
+              ref={videoRef}
+              src={item.videoUrl}
+              poster={item.coverUrl}
+              autoPlay
+              playsInline
+              preload="auto"
+              onEnded={onStopPlay}
+              onError={() => setHasError(true)}
+              className="h-full w-full object-cover"
+            />
 
-        {/* Scrim sutil apenas na base para leitura dos controles */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-wine-deep/60 to-transparent"
-        />
+            {/* Scrim sutil apenas na base para leitura dos controles */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-wine-deep/65 to-transparent"
+            />
 
-        {/* Controles discretos: Pausar/Reproduzir e Som */}
-        {!hasError && (
-          <div className="absolute right-3.5 bottom-3.5 z-20 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleTogglePlay}
-              aria-label={isPaused ? "Reproduzir vídeo" : "Pausar vídeo"}
-              title={isPaused ? "Reproduzir" : "Pausar"}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-rose/30 bg-wine-deep/75 text-cream backdrop-blur-md transition-colors hover:border-copper hover:bg-copper"
-            >
-              {isPaused ? (
-                <PlayIcon className="ml-0.5 h-4 w-4" />
-              ) : (
-                <PauseIcon className="h-4 w-4" />
-              )}
-            </button>
+            {/* Controles discretos durante a reprodução */}
+            <div className="absolute right-3.5 bottom-3.5 z-20 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleTogglePlay}
+                aria-label={isPaused ? "Reproduzir vídeo" : "Pausar vídeo"}
+                title={isPaused ? "Reproduzir" : "Pausar"}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-rose/30 bg-wine-deep/75 text-cream backdrop-blur-md transition-colors hover:border-copper hover:bg-copper"
+              >
+                {isPaused ? (
+                  <PlayIcon className="ml-0.5 h-4 w-4" />
+                ) : (
+                  <PauseIcon className="h-4 w-4" />
+                )}
+              </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                const video = videoRef.current;
-                if (video && !isUnmuted) {
-                  video.defaultMuted = false;
-                  video.muted = false;
-                  video.removeAttribute("muted");
-                  video.volume = 1;
-                  video.play().catch(() => {});
-                }
-                onToggleMute(item.id);
-              }}
-              aria-label={isUnmuted ? "Silenciar vídeo" : "Ativar som do vídeo"}
-              title={isUnmuted ? "Silenciar" : "Ativar som"}
-              className={`flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-colors ${
-                isUnmuted
-                  ? "border-copper bg-copper text-cream"
-                  : "border-rose/30 bg-wine-deep/75 text-cream hover:border-copper hover:bg-copper"
-              }`}
-            >
-              {isUnmuted ? (
-                <VolumeOnIcon className="h-4 w-4" />
-              ) : (
-                <VolumeOffIcon className="h-4 w-4" />
-              )}
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={handleToggleMute}
+                aria-label={isMuted ? "Ativar som do vídeo" : "Silenciar vídeo"}
+                title={isMuted ? "Ativar som" : "Silenciar"}
+                className={`flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-colors ${
+                  !isMuted
+                    ? "border-copper bg-copper text-cream"
+                    : "border-rose/30 bg-wine-deep/75 text-cream hover:border-copper hover:bg-copper"
+                }`}
+              >
+                {isMuted ? (
+                  <VolumeOffIcon className="h-4 w-4" />
+                ) : (
+                  <VolumeOnIcon className="h-4 w-4" />
+                )}
+              </button>
+            </div>
+          </>
         )}
       </div>
 
@@ -165,13 +213,9 @@ function TransformationVideoCard({
 export function TransformationsSection() {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [unmutedId, setUnmutedId] = useState<string | null>(null);
+  const [playingId, setPlayingId] = useState<string | null>(null);
 
   const total = TRANSFORMATIONS.length;
-
-  function handleToggleMute(id: string) {
-    setUnmutedId((prev) => (prev === id ? null : id));
-  }
 
   function handleScrollSync() {
     const track = trackRef.current;
@@ -223,7 +267,6 @@ export function TransformationsSection() {
 
     if (direction === "next") {
       if (track.scrollLeft >= maxScroll - 16) {
-        // Loop infinito: volta suavemente para o primeiro vídeo
         track.scrollTo({ left: 0, behavior: "smooth" });
       } else {
         track.scrollTo({
@@ -233,7 +276,6 @@ export function TransformationsSection() {
       }
     } else {
       if (track.scrollLeft <= 16) {
-        // Loop infinito: vai suavemente para o final do trilho
         track.scrollTo({ left: maxScroll, behavior: "smooth" });
       } else {
         track.scrollTo({
@@ -263,8 +305,8 @@ export function TransformationsSection() {
             </CurtainReveal>
             <CurtainReveal delayMs={180}>
               <p className="mt-3 text-sm leading-relaxed text-wine/75 sm:text-base">
-                Veja em vídeo o brilho, a uniformidade da cor e o movimento
-                saudável dos fios após cada transformação.
+                Toque em qualquer transformação para assistir ao vídeo completo e
+                ver o brilho e movimento dos fios.
               </p>
             </CurtainReveal>
           </div>
@@ -296,7 +338,7 @@ export function TransformationsSection() {
           </div>
         </div>
 
-        {/* Carrossel com setas laterais discretas no desktop + swipe no mobile */}
+        {/* Carrossel com capa fixa e clique para iniciar o vídeo */}
         <div className="relative mt-10">
           <div
             ref={trackRef}
@@ -311,14 +353,15 @@ export function TransformationsSection() {
                 key={item.id}
                 item={item}
                 index={idx}
-                isUnmuted={unmutedId === item.id}
-                onToggleMute={handleToggleMute}
+                isActive={playingId === item.id}
+                onStartPlay={(id) => setPlayingId(id)}
+                onStopPlay={() => setPlayingId(null)}
               />
             ))}
           </div>
         </div>
 
-        {/* Indicadores de slide + dica de navegação */}
+        {/* Indicadores de slide */}
         <div className="mt-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div
             className="flex items-center gap-2"
